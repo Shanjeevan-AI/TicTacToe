@@ -1,14 +1,13 @@
-import java.util.Scanner;
 public class UC1 {
     public static void main(String[] args){
-        int slot=getUserSlot();
-        System.out.println("Slot entered:"+slot);
+        int slot=7;
+        System.out.println("Row: "+getRowFromSlot(slot));
+        System.out.println("Column: "+getColumnFromSlot(slot));
     }
-    public static int getUserSlot(){
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a slot (1-9): ");
-        int slot = scanner.nextInt();
-        scanner.close();
-        return slot;
+    public static int getRowFromSlot(int slot){
+        return (slot-1)/3;
+    }
+    public static int getColumnFromSlot(int slot){
+        return (slot-1)%3;
     }
 }
