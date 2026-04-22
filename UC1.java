@@ -1,26 +1,27 @@
-public class UC1{
-    static char[][] board=new char[3][3];
+import java.util.Random;
+public class UC1 {
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
-    
+        tossAndAssignSymbols();
+        displayTossResult();
     }
-    static void initializeBoard() {
-        for(int i=0;i<3;i++) {
-            for(int j=0;j<3;j++) {
-                board[i][j]='-';
-            }
+    static void tossAndAssignSymbols() {
+        Random rand = new Random();
+        if (rand.nextInt(2) == 0) {
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
         }
     }
-    static void printBoard(){
-        System.out.println("-------------");
-        for(int row=0;row<3;row++) {
-            System.out.print("| ");
-            for(int col=0;col<3;col++) {
-                System.out.print(board[row][col]+" | ");
-            }
-            System.out.println();
-            System.out.println("-------------");
-        }
+    static void displayTossResult() {
+        System.out.println("Human is playing first: " + isHumanTurn);
+        System.out.println("Human's symbol: " + humanSymbol);
+        System.out.println("Computer's symbol: " + computerSymbol);
     }
-}    
+}
