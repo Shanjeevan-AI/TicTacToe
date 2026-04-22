@@ -1,13 +1,19 @@
 public class UC1 {
+    static char[][] board={
+        {'-','-','-'},
+        {'-','-','-'},
+        {'-','-','-'}
+    };
     public static void main(String[] args){
-        int slot=7;
-        System.out.println("Row: "+getRowFromSlot(slot));
-        System.out.println("Column: "+getColumnFromSlot(slot));
+        System.out.println(isValidMove(1,1));
     }
-    public static int getRowFromSlot(int slot){
-        return (slot-1)/3;
-    }
-    public static int getColumnFromSlot(int slot){
-        return (slot-1)%3;
+    public static boolean isValidMove(int row, int col){
+        if(row<0 || row>2 || col<0 || col>2){
+            return false;
+        }
+        if(board[row][col]!='-'){
+            return false;
+        }
+        return true;
     }
 }
