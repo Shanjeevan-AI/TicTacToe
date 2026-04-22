@@ -1,4 +1,4 @@
-public class UC1 {
+public class UC1{
     static char[][] board=new char[3][3];
     public static void main(String[] args) {
         initializeBoard();
@@ -23,4 +23,5 @@ public class UC1 {
             System.out.println("-------------");
         }
     }
+}    
 }
