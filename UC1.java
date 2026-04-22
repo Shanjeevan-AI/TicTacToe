@@ -1,27 +1,14 @@
-import java.util.Random;
+import java.util.Scanner;
 public class UC1 {
-    static boolean isHumanTurn;
-    static char humanSymbol;
-    static char computerSymbol;
-    public static void main(String[] args) {
-        tossAndAssignSymbols();
-        displayTossResult();
+    public static void main(String[] args){
+        int slot=getUserSlot();
+        System.out.println("Slot entered:"+slot);
     }
-    static void tossAndAssignSymbols() {
-        Random rand = new Random();
-        if (rand.nextInt(2) == 0) {
-            isHumanTurn = true;
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            isHumanTurn = false;
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-    }
-    static void displayTossResult() {
-        System.out.println("Human is playing first: " + isHumanTurn);
-        System.out.println("Human's symbol: " + humanSymbol);
-        System.out.println("Computer's symbol: " + computerSymbol);
+    public static int getUserSlot(){
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a slot (1-9): ");
+        int slot = scanner.nextInt();
+        scanner.close();
+        return slot;
     }
 }
